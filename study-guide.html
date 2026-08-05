@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rizal Study Guide — Life, Works &amp; Writings</title>
+<style>
+/* ==========================================================================
+   0. DESIGN TOKENS — light + dark themes
+   Palette inspired by the world Rizal himself moved through: parchment
+   manuscript pages, Katipunan indigo, and the antique vermilion of the
+   1896 revolutionary flags. The eight-ray sun motif used in the concept
+   map echoes the eight provinces placed under martial law after the
+   Cry of Balintawak — a detail pulled straight from the book's own telling.
+   ========================================================================== */
+:root{
+  --bg:#FBF6EA;
+  --bg-alt:#F2E9D3;
+  --surface:#FFFFFF;
+  --surface-2:#FCF8ED;
+  --ink:#241C15;
+  --ink-soft:#5B4F3E;
+  --ink-faint:#8B7E68;
+  --indigo:#1C3A5E;
+  --indigo-deep:#0F2438;
+  --indigo-soft:#E4EBF2;
+  --maroon:#8C2F26;
+  --maroon-soft:#F5E2DE;
+  --gold:#A87A20;
+  --gold-soft:#F1E3BE;
+  --green:#3F7D4F;
+  --green-soft:#E1EFE3;
+  --red:#A83B32;
+  --red-soft:#F6E1DE;
+  --border:#E1D3AC;
+  --border-soft:#EDE2C6;
+  --shadow:0 2px 10px rgba(60,44,20,0.08), 0 1px 2px rgba(60,44,20,0.06);
+  --shadow-lg:0 12px 32px rgba(40,28,10,0.14), 0 2px 8px rgba(40,28,10,0.08);
+  --radius:14px;
+  --radius-sm:9px;
+  --serif:Georgia,'Iowan Old Style','Palatino Linotype','Book Antiqua',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+}
+html.dark{
+  --bg:#171310;
+  --bg-alt:#1E1812;
+  --surface:#221B14;
+  --surface-2:#241D16;
+  --ink:#F1E7D3;
+  --ink-soft:#CBBA97;
+  --ink-faint:#8F8064;
+  --indigo:#8FB2D9;
+  --indigo-deep:#BFD5EC;
+  --indigo-soft:#232E3C;
+  --maroon:#E2917F;
+  --maroon-soft:#3A2521;
+  --gold:#E3BE6E;
+  --gold-soft:#39301B;
+  --green:#7FC090;
+  --green-soft:#1E2E20;
+  --red:#E28579;
+  --red-soft:#3A211E;
+  --border:#3B321F;
+  --border-soft:#2C2517;
+  --shadow:0 2px 10px rgba(0,0,0,0.35);
+  --shadow-lg:0 16px 40px rgba(0,0,0,0.5);
+}
+
+/* ==========================================================================
+   1. RESET + BASE
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:16px;
+  transition:background .35s ease,color .35s ease;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    radial-gradient(circle at 15% 8%, rgba(140,47,38,0.05), transparent 40%),
+    radial-gradient(circle at 90% 15%, rgba(28,58,94,0.06), transparent 45%);
+}
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  color:var(--ink);
+  line-height:1.2;
+  margin:0 0 .5em 0;
+  font-weight:700;
+}
+p{margin:0 0 1em 0;}
+a{color:var(--indigo);}
+img{max-width:100%;}
+::selection{background:var(--gold-soft);color:var(--ink);}
+button{font-family:inherit;}
+.container{
+  max-width:1140px;
+  margin:0 auto;
+  padding:0 24px;
+  position:relative;
+  z-index:1;
+}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+
+/* ==========================================================================
+   2. TOP HEADER / HERO
+   ========================================================================== */
+.site-header{
+  /* Intentionally fixed colors (not theme variables) — the header band
+     is meant to read as a book-cover strip and stay constant across themes. */
+  background:linear-gradient(160deg,#0F2438 0%,#1C3A5E 62%, #5C2A22 130%);
+  color:#F6EFDD;
+  padding:56px 0 44px;
+  position:relative;
+  overflow:hidden;
+  z-index:1;
+}
+.site-header::after{
+  content:"";
+  position:absolute;
+  right:-120px;
+  top:-120px;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(232,206,139,0.16),transparent 70%);
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.74rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#E8CE8B;
+  font-weight:600;
+  margin-bottom:14px;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#E8CE8B;}
+.site-header h1{
+  color:#FBF6EA;
+  font-size:clamp(1.9rem,4.4vw,3rem);
+  max-width:14ch;
+  margin-bottom:.28em;
+}
+.site-header .subtitle{
+  font-size:clamp(1rem,1.6vw,1.18rem);
+  color:#D9CBAE;
+  max-width:56ch;
+  margin-bottom:0;
+}
+.header-meta{
+  margin-top:26px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.meta-chip{
+  background:rgba(251,246,234,0.1);
+  border:1px solid rgba(251,246,234,0.22);
+  color:#F1E7D3;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:.82rem;
+  backdrop-filter:blur(2px);
+}
+.theme-toggle{
+  position:absolute;
+  top:24px;
+  right:24px;
+  background:rgba(251,246,234,0.12);
+  border:1px solid rgba(251,246,234,0.3);
+  color:#FBF6EA;
+  border-radius:999px;
+  padding:9px 16px;
+  font-size:.85rem;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  transition:background .2s ease;
+  z-index:2;
+}
+.theme-toggle:hover{background:rgba(251,246,234,0.22);}
+
+/* ==========================================================================
+   3. NAVIGATION
+   ========================================================================== */
+.site-nav{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:var(--surface);
+  border-bottom:1px solid var(--border-soft);
+  box-shadow:var(--shadow);
+}
+.nav-inner{
+  max-width:1140px;
+  margin:0 auto;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.nav-brand{
+  font-family:var(--serif);
+  font-weight:700;
+  color:var(--maroon);
+  padding:14px 0;
+  font-size:1.02rem;
+  white-space:nowrap;
+}
+.nav-links{
+  display:flex;
+  gap:2px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none;}
+.nav-links a{
+  white-space:nowrap;
+  color:var(--ink-soft);
+  text-decoration:none;
+  font-size:.86rem;
+  font-weight:600;
+  padding:18px 12px;
+  border-bottom:3px solid transparent;
+  transition:color .2s ease, border-color .2s ease;
+}
+.nav-links a:hover{color:var(--maroon);}
+.nav-links a.active{color:var(--maroon);border-bottom-color:var(--maroon);}
+.nav-toggle{display:none;}
+
+/* ==========================================================================
+   4. SECTION SCAFFOLDING
+   ========================================================================== */
+main{position:relative;z-index:1;}
+.section{
+  padding:56px 0;
+  border-bottom:1px solid var(--border-soft);
+}
+.section-head{
+  margin-bottom:32px;
+  max-width:74ch;
+}
+.section-kicker{
+  font-size:.76rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--maroon);
+  font-weight:700;
+  margin-bottom:8px;
+  display:block;
+}
+.section-head h2{font-size:clamp(1.5rem,3vw,2.1rem);}
+.section-head p{color:var(--ink-soft);font-size:1.02rem;}
+.subsection{margin-top:44px;}
+.subsection-title{
+  font-family:var(--serif);
+  font-size:1.3rem;
+  margin-bottom:6px;
+  color:var(--indigo);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.subsection-lead{color:var(--ink-soft);margin-bottom:20px;font-size:.96rem;max-width:70ch;}
+.letter-badge{
+  width:30px;height:30px;border-radius:8px;
+  background:var(--indigo);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;font-size:.95rem;
+  flex-shrink:0;
+}
+
+/* ==========================================================================
+   5. CARDS + GENERIC COMPONENTS
+   ========================================================================== */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius);
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+}
+.grid{display:grid;gap:18px;}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:880px){
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+}
+
+.tag{
+  display:inline-block;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.03em;
+  padding:3px 10px;
+  border-radius:999px;
+  text-transform:uppercase;
+}
+.tag-easy{background:var(--green-soft);color:var(--green);}
+.tag-medium{background:var(--gold-soft);color:var(--gold);}
+.tag-hard{background:var(--red-soft);color:var(--red);}
+.tag-type{background:var(--indigo-soft);color:var(--indigo);}
+
+/* callout boxes: definition / concept / example / warning / formula / answer */
+.box{
+  border-radius:var(--radius-sm);
+  padding:16px 18px;
+  margin:16px 0;
+  border-left:4px solid var(--border);
+  background:var(--bg-alt);
+}
+.box-title{
+  font-weight:700;
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  margin-bottom:6px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.box-definition{border-color:var(--indigo);background:var(--indigo-soft);}
+.box-definition .box-title{color:var(--indigo);}
+.box-concept{border-color:var(--maroon);background:var(--maroon-soft);}
+.box-concept .box-title{color:var(--maroon);}
+.box-example{border-color:var(--green);background:var(--green-soft);}
+.box-example .box-title{color:var(--green);}
+.box-warning{border-color:var(--red);background:var(--red-soft);}
+.box-warning .box-title{color:var(--red);}
+.box-answer{border-color:var(--gold);background:var(--gold-soft);}
+.box-answer .box-title{color:var(--gold);}
+.box-source{border-color:var(--ink-faint);background:var(--bg-alt);}
+.box-source .box-title{color:var(--ink-faint);}
+
+/* buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 18px;
+  border-radius:999px;
+  border:1px solid var(--indigo);
+  background:var(--indigo);
+  color:#fff;
+  font-weight:600;
+  font-size:.88rem;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+.btn:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px);}
+.btn:active{transform:translateY(0);}
+.btn-outline{background:transparent;color:var(--indigo);}
+.btn-maroon{background:var(--maroon);border-color:var(--maroon);}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--ink-soft);}
+.btn-sm{padding:6px 13px;font-size:.8rem;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* collapsible / accordion */
+.accordion-item{
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-sm);
+  margin-bottom:10px;
+  overflow:hidden;
+  background:var(--surface);
+}
+.accordion-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 18px;
+  cursor:pointer;
+  font-weight:600;
+  font-family:var(--serif);
+  font-size:1.02rem;
+}
+.accordion-header:hover{background:var(--bg-alt);}
+.accordion-chevron{transition:transform .25s ease;color:var(--maroon);flex-shrink:0;}
+.accordion-item.open .accordion-chevron{transform:rotate(180deg);}
+.accordion-body{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .3s ease;
+  padding:0 18px;
+}
+.accordion-item.open .accordion-body{padding:0 18px 18px;}
+.accordion-body p:last-child{margin-bottom:0;}
+
+/* progress bar */
+.progress-track{
+  width:100%;
+  height:8px;
+  border-radius:999px;
+  background:var(--border-soft);
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--maroon),var(--gold));
+  border-radius:999px;
+  transition:width .4s ease;
+  width:0%;
+}
+
+ul.plain{list-style:none;padding:0;margin:0;}
+.bullet-list{margin:0 0 1em 0;padding-left:1.3em;}
+.bullet-list li{margin-bottom:.4em;}
+.bullet-list.tight li{margin-bottom:.18em;}
+hr.rule{border:none;border-top:1px solid var(--border-soft);margin:28px 0;}
+
+footer.site-footer{
+  padding:36px 0 60px;
+  text-align:center;
+  color:var(--ink-faint);
+  font-size:.85rem;
+}
+
+/* ==========================================================================
+   6. CONCEPT MAP (pure HTML/CSS)
+   ========================================================================== */
+.cmap{display:flex;flex-direction:column;align-items:center;}
+.cmap-hub{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.cmap-hub-sun{
+  position:relative;
+  width:104px;height:104px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--gold-soft) 0%, var(--surface) 70%);
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:14px;
+}
+.cmap-hub-sun::before{
+  content:"★";
+  color:var(--maroon);
+  font-size:1.6rem;
+}
+.cmap-hub-sun .ray{
+  position:absolute;
+  width:3px;height:22px;
+  background:var(--gold);
+  top:50%;left:50%;
+  transform-origin:center -30px;
+  border-radius:2px;
+}
+.r1{transform:translate(-50%,-50%) rotate(0deg) translateY(-56px);}
+.r2{transform:translate(-50%,-50%) rotate(45deg) translateY(-56px);}
+.r3{transform:translate(-50%,-50%) rotate(90deg) translateY(-56px);}
+.r4{transform:translate(-50%,-50%) rotate(135deg) translateY(-56px);}
+.r5{transform:translate(-50%,-50%) rotate(180deg) translateY(-56px);}
+.r6{transform:translate(-50%,-50%) rotate(225deg) translateY(-56px);}
+.r7{transform:translate(-50%,-50%) rotate(270deg) translateY(-56px);}
+.r8{transform:translate(-50%,-50%) rotate(315deg) translateY(-56px);}
+.cmap-hub-label strong{
+  display:block;
+  font-family:var(--serif);
+  font-size:1.3rem;
+  color:var(--indigo);
+}
+.cmap-hub-label span{
+  color:var(--ink-soft);
+  font-size:.86rem;
+}
+.cmap-stem{
+  width:2px;
+  height:36px;
+  background:var(--border);
+  margin:4px 0;
+}
+.cmap-trunks{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  width:100%;
+  position:relative;
+}
+.cmap-trunks::before{
+  content:"";
+  position:absolute;
+  top:-18px;left:12.5%;right:12.5%;
+  height:2px;
+  background:var(--border);
+}
+@media(max-width:880px){
+  .cmap-trunks{grid-template-columns:1fr;}
+  .cmap-trunks::before{display:none;}
+  .cmap-trunk{border-top:none !important;}
+  .cmap-trunk::before{
+    content:"";
+    position:absolute;
+    left:20px;top:-18px;
+    width:2px;height:18px;
+    background:var(--border);
+  }
+}
+.cmap-trunk{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-top:3px solid var(--indigo);
+  border-radius:var(--radius-sm);
+  padding:14px 16px;
+  box-shadow:var(--shadow);
+}
+.cmap-trunk-head{
+  font-family:var(--serif);
+  font-weight:700;
+  color:var(--indigo);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+  font-size:.98rem;
+}
+.cmap-num{
+  width:22px;height:22px;
+  border-radius:50%;
+  background:var(--indigo);
+  color:#fff;
+  font-size:.74rem;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.cmap-leaves{
+  margin:0;
+  padding-left:1.1em;
+  font-size:.85rem;
+  color:var(--ink-soft);
+}
+.cmap-leaves li{margin-bottom:5px;}
+.cmap-causal-wrap{
+  margin-top:34px;
+  width:100%;
+  background:var(--bg-alt);
+  border:1px dashed var(--border);
+  border-radius:var(--radius);
+  padding:18px 20px;
+}
+.cmap-causal-title{
+  font-weight:700;
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--maroon);
+  margin-bottom:14px;
+}
+.cmap-causal{
+  display:flex;
+  align-items:stretch;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:6px;
+}
+.cmap-node{
+  flex:0 0 auto;
+  min-width:132px;
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+  font-size:.8rem;
+  text-align:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--ink);
+}
+.cmap-node span{display:block;color:var(--ink-faint);font-size:.72rem;margin-top:2px;}
+.cmap-node-end{background:var(--maroon);color:#fff;border-color:var(--maroon);font-weight:600;min-width:170px;}
+.cmap-arrow{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  color:var(--gold);
+  font-size:1.3rem;
+  font-weight:700;
+}
+@media(max-width:600px){
+  .cmap-hub-sun .ray{display:none;}
+}
+
+/* ==========================================================================
+   7. PRACTICE QUESTIONS
+   ========================================================================== */
+.pq-item{
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow);
+}
+.pq-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.pq-num{font-family:var(--serif);font-weight:700;color:var(--maroon);}
+.pq-question{font-weight:600;margin:0 0 10px 0;}
+.pq-reveal-btn{margin-top:4px;}
+
+/* ==========================================================================
+   8. QUIZ
+   ========================================================================== */
+.quiz-item{
+  border-bottom:1px solid var(--border-soft);
+  padding:18px 0;
+}
+.quiz-item:first-child{padding-top:0;}
+.quiz-item:last-child{border-bottom:none;padding-bottom:0;}
+.quiz-q{font-weight:600;margin-bottom:12px;display:flex;gap:8px;}
+.quiz-options{display:flex;flex-direction:column;gap:8px;}
+.quiz-option{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:10px 14px;
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  transition:background .15s ease, border-color .15s ease;
+}
+.quiz-option:hover{background:var(--bg-alt);}
+.quiz-option input{margin-top:3px;}
+.quiz-option.correct-answer{border-color:var(--green);background:var(--green-soft);}
+.quiz-option.wrong-answer{border-color:var(--red);background:var(--red-soft);}
+.quiz-feedback{
+  margin-top:10px;
+  font-size:.86rem;
+  font-weight:600;
+  display:none;
+}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.correct{color:var(--green);}
+.quiz-feedback.incorrect{color:var(--red);}
+.quiz-score-box{
+  border-radius:var(--radius);
+  padding:20px 22px;
+  text-align:center;
+}
+.quiz-score-box h4{margin-bottom:4px;font-size:1.6rem;}
+.quiz-score-box .pct{font-size:1rem;color:var(--ink-soft);margin-bottom:10px;}
+
+/* ==========================================================================
+   9. CRITICAL THINKING
+   ========================================================================== */
+.ct-item{
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-left:4px solid var(--maroon);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  margin-bottom:14px;
+}
+.ct-q{font-weight:600;margin-bottom:8px;font-family:var(--serif);font-size:1.05rem;}
+
+/* ==========================================================================
+   10. FLASHCARDS
+   ========================================================================== */
+.flashcard-wrap{max-width:560px;margin:0 auto;}
+.flashcard{
+  perspective:1400px;
+  height:260px;
+  cursor:pointer;
+  outline:none;
+}
+.flashcard-inner{
+  position:relative;
+  width:100%;height:100%;
+  transition:transform .5s cubic-bezier(.4,.2,.2,1);
+  transform-style:preserve-3d;
+}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg);}
+.flashcard-face{
+  position:absolute;inset:0;
+  backface-visibility:hidden;
+  border-radius:var(--radius);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:30px;
+  box-shadow:var(--shadow-lg);
+  border:1px solid var(--border-soft);
+}
+.flashcard-front{background:linear-gradient(160deg,var(--surface),var(--bg-alt));}
+.flashcard-back{
+  background:linear-gradient(160deg,var(--indigo),var(--indigo-deep));
+  color:#F6EFDD;
+  transform:rotateY(180deg);
+}
+.fc-kicker{
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--maroon);
+  margin-bottom:14px;
+}
+.flashcard-back .fc-kicker{color:#E8CE8B;}
+.flashcard-front p{font-family:var(--serif);font-size:1.35rem;font-weight:700;margin:0;color:var(--ink);}
+.flashcard-back p{font-size:1rem;margin:0;line-height:1.55;}
+.fc-hint{
+  position:absolute;
+  bottom:14px;
+  font-size:.72rem;
+  color:var(--ink-faint);
+  opacity:.8;
+}
+.flashcard-back .fc-hint{color:#C9BBA0;}
+.flashcard-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:16px;
+}
+.fc-counter{font-size:.85rem;color:var(--ink-soft);font-weight:600;}
+
+/* ==========================================================================
+   11. OUTLINE
+   ========================================================================== */
+.outline-card{padding:26px 28px;}
+.outline-block{margin-bottom:22px;}
+.outline-block:last-child{margin-bottom:0;}
+.outline-h1{
+  font-family:var(--serif);
+  font-weight:700;
+  color:var(--maroon);
+  font-size:1.05rem;
+  margin-bottom:10px;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--border-soft);
+}
+.outline-list{
+  margin:0;
+  padding-left:1.4em;
+  font-size:.92rem;
+  color:var(--ink-soft);
+}
+.outline-list li{margin-bottom:6px;}
+
+/* ==========================================================================
+   12. STEP-BY-STEP PROCESSES
+   ========================================================================== */
+.process-card{
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius);
+  padding:24px 26px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+.process-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;}
+.process-icon{font-size:1.7rem;line-height:1;flex-shrink:0;}
+.process-title{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--indigo);}
+.process-purpose{font-size:.88rem;color:var(--ink-soft);margin-top:4px;}
+.process-conditions{
+  background:var(--bg-alt);
+  border-radius:var(--radius-sm);
+  padding:10px 14px;
+  font-size:.88rem;
+  margin-bottom:16px;
+}
+.process-steps{
+  margin:0;
+  padding-left:1.3em;
+}
+.process-steps li{margin-bottom:12px;font-size:.94rem;}
+.process-steps li:last-child{margin-bottom:0;}
+
+/* ==========================================================================
+   13. TEACH ME
+   ========================================================================== */
+.teach-card{max-width:720px;margin:0 auto;padding:28px 30px;}
+.teach-progress-row{
+  display:flex;
+  align-items:center;
+  font-size:.82rem;
+  color:var(--ink-soft);
+  font-weight:600;
+  margin-bottom:22px;
+}
+.teach-q-kicker{
+  font-size:.74rem;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-weight:700;
+  color:var(--maroon);
+  margin-bottom:8px;
+}
+.teach-q-text{
+  font-family:var(--serif);
+  font-size:1.2rem;
+  margin-bottom:16px;
+  color:var(--ink);
+}
+.teach-input{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+  font-family:var(--sans);
+  font-size:.96rem;
+  background:var(--surface-2);
+  color:var(--ink);
+  resize:vertical;
+}
+.teach-input:focus{border-color:var(--indigo);}
+.teach-feedback{
+  margin-top:16px;
+  border-radius:var(--radius-sm);
+  padding:14px 16px;
+  font-size:.92rem;
+  display:none;
+}
+.teach-feedback.show{display:block;}
+.teach-feedback.correct{background:var(--green-soft);border:1px solid var(--green);}
+.teach-feedback.partial{background:var(--gold-soft);border:1px solid var(--gold);}
+.teach-feedback strong{display:block;margin-bottom:6px;}
+</style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     HEADER / HERO
+     ========================================================================== -->
+<header class="site-header">
+  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+    <span id="themeIcon">🌙</span><span id="themeLabel">Dark mode</span>
+  </button>
+  <div class="container">
+    <span class="eyebrow"><span class="dot"></span> Interactive Study Guide</span>
+    <h1>Jose Rizal: Life, Works &amp; Writings</h1>
+    <p class="subtitle">Based on Gregorio F. Zaide &amp; Sonia M. Zaide's biography (2nd ed.) — a complete review companion covering the hero's life story, his major writings, and the primary-source documents collected in the book's appendices.</p>
+    <div class="header-meta">
+      <span class="meta-chip">📖 25 chapters + 6 appendices</span>
+      <span class="meta-chip">🕰️ 1861 – 1896</span>
+      <span class="meta-chip">🇵🇭 Philippine Rizal course companion</span>
+    </div>
+  </div>
+</header>
+
+<!-- ==========================================================================
+     NAVIGATION
+     ========================================================================== -->
+<nav class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <span class="nav-brand">Rizal Guide</span>
+    <div class="nav-links" id="navLinks">
+      <a href="#core-understanding">Core Understanding</a>
+      <a href="#active-practice">Active Practice</a>
+      <a href="#deep-analysis">Deep Analysis</a>
+      <a href="#study-materials">Study Materials</a>
+      <a href="#teach-me">Teach Me</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ==========================================================================
+     SECTION 1 — CORE UNDERSTANDING
+     ========================================================================== -->
+<section class="section" id="core-understanding">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">01 · Core Understanding</span>
+      <h2>Getting the shape of the whole life</h2>
+      <p>Start here. These four pieces build your mental map of Rizal's life before you drill into detail — read them in order the first time through.</p>
+    </div>
+
+    <!-- 1B. ONE-MINUTE OVERVIEW (placed first on purpose — read this before the bullet points) -->
+    <div class="subsection" id="overview">
+      <h3 class="subsection-title"><span class="letter-badge">B</span> One-Minute Overview</h3>
+      <div class="card box box-concept" style="margin:0;">
+        <p style="margin-bottom:0;">José Rizal (1861–1896) was a Filipino physician, novelist, linguist, and reformist whose life the Zaides trace from a devout, well-off family in Calamba, Laguna to a martyr's death at Bagumbayan at age 35. Educated at the Ateneo Municipal and the University of Santo Tomas, he sailed for Spain in 1882 to finish medicine and — on a "secret mission" approved by his brother Paciano — to study Europe closely enough to help free his people. In Madrid, Paris, and Berlin he wrote <em>Noli Me Tangere</em> (1887), a novel exposing friar abuse and colonial injustice, and later its sequel <em>El Filibusterismo</em> (1891), written while he was a leading voice of the Propaganda Movement pushing Spain for peaceful reform through the newspaper <em>La Solidaridad</em>. His writings and his brief 1892 homecoming to found La Liga Filipina made him too dangerous to leave free; he was deported without trial to Dapitan, Mindanao, where he spent four years practicing medicine, teaching, farming, and building a water system, while falling in love with Josephine Bracken. When the Katipunan revolution broke out in 1896, Rizal — who had opposed a premature armed uprising — was arrested anyway, tried by a military court that gave him no real chance at justice, and shot at Bagumbayan Field on December 30, 1896. The book argues that his execution backfired: rather than silencing him, it helped ignite the Revolution and, in time, the case for Philippine nationhood — cementing his standing as the country's foremost national hero.</p>
+      </div>
+    </div>
+
+    <!-- 1A. KEY POINTS -->
+    <div class="subsection" id="key-points">
+      <h3 class="subsection-title"><span class="letter-badge">A</span> Key Points</h3>
+      <p class="subsection-lead">Organized by the seven arcs the book itself moves through.</p>
+      <div class="grid grid-3">
+
+        <div class="card">
+          <strong>Family &amp; Early Life</strong>
+          <ul class="bullet-list tight">
+            <li>Born June 19, 1861 in Calamba, Laguna, 7th of 11 children of Francisco Mercado Rizal and Teodora Alonso Realonda.</li>
+            <li>His brother Paciano — 10 years older — was his second father, financier, and closest confidant throughout his life.</li>
+            <li>His mother's 1871–74 imprisonment on a fabricated poisoning charge, and the 1872 martyrdom of Fathers Gomez, Burgos, and Zamora (GomBurZa), left the deepest early marks on him.</li>
+            <li>Devoutly Catholic household; his mother first noticed and nurtured his gift for poetry.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <strong>Education</strong>
+          <ul class="bullet-list tight">
+            <li>Early tutoring in Calamba, then a year and a half under Maestro Justiniano Aquino Cruz in Biñan.</li>
+            <li>Ateneo Municipal, Manila (1872–77): graduated Bachelor of Arts with highest honors; first used the surname "Rizal" (the family's "Mercado" name was under Spanish suspicion because of Paciano's ties to Father Burgos).</li>
+            <li>University of Santo Tomas (1877–82): studied Philosophy and Letters, then Medicine, but felt the sting of Dominican hostility and racial discrimination toward Filipino students.</li>
+            <li>Universidad Central de Madrid: Licentiate in Medicine (1884) and Licentiate in Philosophy &amp; Letters, "Excellent," on his 24th birthday (1885).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <strong>The Novels</strong>
+          <ul class="bullet-list tight">
+            <li><em>Noli Me Tangere</em> ("Touch Me Not," from the Gospel of John) — written 1884–87, funded into print by Dr. Maximo Viola after Rizal nearly burned the manuscript in a Berlin winter of poverty; published Berlin, March 1887.</li>
+            <li><em>El Filibusterismo</em> — a darker, more political sequel; finished in Biarritz, March 1891; rescued from an unfinished printing by Valentin Ventura's funds; published Ghent, September 1891.</li>
+            <li>Both novels were banned by Spanish authorities and condemned by friar-led censorship committees — which only made Filipinos more determined to read them.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <strong>Travels &amp; the Propaganda Movement</strong>
+          <ul class="bullet-list tight">
+            <li>1882–92: Spain, France, Germany, Austria, Britain, the United States, Japan, and Hong Kong — studying, practicing ophthalmology, and observing how other nations were governed.</li>
+            <li>In London (1888–89) he annotated Antonio de Morga's 1609 <em>Sucesos de las Islas Filipinas</em> to prove Filipinos had an advanced civilization before Spanish rule.</li>
+            <li>Chosen honorary president of the Asociación La Solidaridad (Barcelona, 1888) and closely tied to its newspaper <em>La Solidaridad</em>, organ of the peaceful reform ("Propaganda") campaign.</li>
+            <li>Formed Filipino social/patriotic circles abroad — Kidlat Club and Indios Bravos in Paris (1889) — and the more secretive R.D.L.M. Society.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <strong>Return &amp; La Liga Filipina</strong>
+          <ul class="bullet-list tight">
+            <li>First homecoming (1887–88): opened a medical practice in Calamba, exposed abuses on the Dominican-owned hacienda, then left again after threats to his safety.</li>
+            <li>Hong Kong years (1891–92): successful ophthalmic practice, a Borneo colonization project for landless Calamba tenants (never approved by the governor-general), and drafting the constitution of La Liga Filipina.</li>
+            <li>Second homecoming, July 1892: founded La Liga Filipina in Tondo on July 3; arrested days later on trumped-up charges tied to leaflets found in his luggage.</li>
+            <li>Deported without trial to Dapitan, Mindanao, by decree of Governor-General Eulogio Despujol.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <strong>Dapitan Exile (1892–96)</strong>
+          <ul class="bullet-list tight">
+            <li>Four years of enforced but remarkably productive exile: medical practice (including restoring his mother's eyesight), a school for local boys, farming, business ventures, and a hand-built water system still praised by engineers.</li>
+            <li>Fell in love with Irish-Filipina Josephine Bracken; their infant son Francisco lived only three hours.</li>
+            <li>June 1896: Katipunan emissary Dr. Pio Valenzuela visited to seek his backing for revolution; Rizal opposed it as premature.</li>
+            <li>July 1896: left Dapitan for Cuba as a volunteer army doctor, his offer having finally been accepted by Governor-General Ramon Blanco.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <strong>Trial &amp; Martyrdom</strong>
+          <ul class="bullet-list tight">
+            <li>Arrested at sea after the Katipunan uprising broke out (Cry of Balintawak, Aug. 26, 1896); held incommunicado, his diary confiscated.</li>
+            <li>Tried Dec. 26, 1896 before a seven-officer Spanish military court; convicted on documentary and testimonial "evidence" despite a detailed 12-point defense; sentenced to death.</li>
+            <li>Executed by firing squad at Bagumbayan Field (now Luneta/Rizal Park), 7:03 a.m., December 30, 1896, at age 35.</li>
+            <li>Wrote farewell letters to his family and, most famously, hid the untitled poem later called <em>Mi Último Adiós</em> ("Last Farewell") for his family to find.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <strong>Legacy</strong>
+          <ul class="bullet-list tight">
+            <li>The book argues his martyrdom helped ignite, rather than suppress, the Philippine Revolution already under way.</li>
+            <li>Appendix A directly takes up "who made Rizal our foremost national hero, and why" — addressing (and rejecting) the claim that his hero status was manufactured by the American colonial government.</li>
+            <li>His life and works became the basis of a college course required by Philippine law — the context this very study guide serves.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 1C. SIMPLE EXPLANATIONS -->
+    <div class="subsection" id="simple-explanations">
+      <h3 class="subsection-title"><span class="letter-badge">C</span> Simple Explanations</h3>
+      <p class="subsection-lead">Click a term to expand it. Written in plain language first, with the book's own vocabulary folded in afterward.</p>
+      <div id="glossaryAccordion"></div>
+    </div>
+
+    <!-- 1D. CONCEPT MAP -->
+    <div class="subsection" id="concept-map">
+      <h3 class="subsection-title"><span class="letter-badge">D</span> Concept Map</h3>
+      <p class="subsection-lead">A pure HTML/CSS map: the hub at top, four life-arcs beneath it, and a cause-and-effect chain threading through all of them.</p>
+
+      <div class="cmap">
+        <div class="cmap-hub">
+          <div class="cmap-hub-sun" aria-hidden="true">
+            <span class="ray r1"></span><span class="ray r2"></span><span class="ray r3"></span><span class="ray r4"></span>
+            <span class="ray r5"></span><span class="ray r6"></span><span class="ray r7"></span><span class="ray r8"></span>
+          </div>
+          <div class="cmap-hub-label">
+            <strong>JOSÉ RIZAL</strong>
+            <span>1861 – 1896 · physician · novelist · reformist · national hero</span>
+          </div>
+        </div>
+
+        <div class="cmap-stem" aria-hidden="true"></div>
+
+        <div class="cmap-trunks">
+          <div class="cmap-trunk">
+            <div class="cmap-trunk-head"><span class="cmap-num">1</span>Roots &amp; Formation</div>
+            <ul class="cmap-leaves">
+              <li>Calamba childhood, mother's imprisonment</li>
+              <li>Ateneo (1872–77) → UST (1877–82)</li>
+              <li>Departs for Spain, 1882, on a "secret mission"</li>
+            </ul>
+          </div>
+          <div class="cmap-trunk">
+            <div class="cmap-trunk-head"><span class="cmap-num">2</span>Europe: The Pen as Weapon</div>
+            <ul class="cmap-leaves">
+              <li>Madrid, Paris, Berlin: medicine + ophthalmology</li>
+              <li><em>Noli Me Tangere</em> published, 1887</li>
+              <li>La Solidaridad · <em>El Filibusterismo</em>, 1891</li>
+            </ul>
+          </div>
+          <div class="cmap-trunk">
+            <div class="cmap-trunk-head"><span class="cmap-num">3</span>Return &amp; Consequences</div>
+            <ul class="cmap-leaves">
+              <li>1st homecoming: exposes Calamba hacienda abuses</li>
+              <li>Hong Kong: Borneo project, drafts Liga constitution</li>
+              <li>2nd homecoming: founds La Liga Filipina, arrested</li>
+            </ul>
+          </div>
+          <div class="cmap-trunk">
+            <div class="cmap-trunk-head"><span class="cmap-num">4</span>Dapitan, Trial &amp; Martyrdom</div>
+            <ul class="cmap-leaves">
+              <li>4-yr exile: clinic, school, farm, water system</li>
+              <li>Katipunan uprising, Aug. 1896 — he had urged delay</li>
+              <li>Court-martial → executed Dec. 30, 1896</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cmap-causal-wrap">
+          <div class="cmap-causal-title">Cause → Effect thread running through the whole life</div>
+          <div class="cmap-causal">
+            <div class="cmap-node">GomBurZa executed<br><span>1872</span></div>
+            <div class="cmap-arrow">→</div>
+            <div class="cmap-node">Vow to fight friar tyranny</div>
+            <div class="cmap-arrow">→</div>
+            <div class="cmap-node"><em>Noli</em> &amp; <em>Fili</em><br><span>1887 / 1891</span></div>
+            <div class="cmap-arrow">→</div>
+            <div class="cmap-node">Branded subversive → arrest, exile, trial</div>
+            <div class="cmap-arrow">→</div>
+            <div class="cmap-node">Martyrdom<br><span>Dec. 30, 1896</span></div>
+            <div class="cmap-arrow">→</div>
+            <div class="cmap-node cmap-node-end">Fuels the Revolution &amp; the case for nationhood</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ==========================================================================
+     SECTION 2 — ACTIVE PRACTICE
+     ========================================================================== -->
+<section class="section" id="active-practice" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">02 · Active Practice</span>
+      <h2>Test what actually stuck</h2>
+      <p>Four ways to check yourself — from quick recall to genuine critical thinking. Do them in order; each one leans a little harder than the last.</p>
+    </div>
+
+    <!-- 2A. PRACTICE QUESTIONS -->
+    <div class="subsection" id="practice-questions">
+      <h3 class="subsection-title"><span class="letter-badge">A</span> Practice Questions</h3>
+      <p class="subsection-lead">10 questions — 3 easy, 4 medium, 3 challenging. Try answering before you reveal each one.</p>
+      <div id="practiceContainer"></div>
+    </div>
+
+    <!-- 2B. INTERACTIVE QUIZ -->
+    <div class="subsection" id="quiz">
+      <h3 class="subsection-title"><span class="letter-badge">B</span> Interactive Quiz</h3>
+      <p class="subsection-lead">10 multiple-choice questions. Answer all of them, then check your score.</p>
+      <div class="card">
+        <div id="quizContainer"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+          <button class="btn" id="quizCheckBtn" onclick="checkQuiz()">Check Answers</button>
+          <button class="btn btn-outline" id="quizRetryBtn" onclick="retryQuiz()" style="display:none;">Retry Quiz</button>
+        </div>
+        <div id="quizResult" style="margin-top:18px;"></div>
+      </div>
+    </div>
+
+    <!-- 2C. CRITICAL THINKING -->
+    <div class="subsection" id="critical-thinking">
+      <h3 class="subsection-title"><span class="letter-badge">C</span> Critical-Thinking Questions</h3>
+      <p class="subsection-lead">Five questions that go beyond recall. Think through your own answer first, then expand the discussion notes.</p>
+      <div id="criticalContainer"></div>
+    </div>
+
+    <!-- 2D. FLASHCARDS -->
+    <div class="subsection" id="flashcards">
+      <h3 class="subsection-title"><span class="letter-badge">D</span> Flashcards</h3>
+      <p class="subsection-lead">Click or tap a card to flip it. Use the arrow keys ← → once a card is focused, or press Space/Enter to flip.</p>
+      <div class="flashcard-wrap">
+        <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard, press Enter to flip" onclick="flipCard()" onkeydown="cardKeydown(event)">
+          <div class="flashcard-inner" id="flashcardInner">
+            <div class="flashcard-face flashcard-front">
+              <span class="fc-kicker">TERM</span>
+              <p id="fcFrontText"></p>
+              <span class="fc-hint">Tap to flip</span>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span class="fc-kicker">DEFINITION</span>
+              <p id="fcBackText"></p>
+              <span class="fc-hint">Tap to flip back</span>
+            </div>
+          </div>
+        </div>
+        <div class="flashcard-controls">
+          <button class="btn btn-ghost btn-sm" onclick="prevCard()">← Previous</button>
+          <span id="fcCounter" class="fc-counter">Card 1 of 1</span>
+          <button class="btn btn-ghost btn-sm" onclick="nextCard()">Next →</button>
+        </div>
+        <div style="text-align:center;margin-top:10px;">
+          <button class="btn btn-outline btn-sm" onclick="shuffleCards()">🔀 Shuffle</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ==========================================================================
+     SECTION 3 — DEEP ANALYSIS
+     ========================================================================== -->
+<section class="section" id="deep-analysis">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">03 · Deep Analysis</span>
+      <h2>Why this life still matters — and where the book itself gets argued with</h2>
+      <p>Moving past the timeline into implications, honest limitations, and a couple of examples worked through in detail.</p>
+    </div>
+
+    <!-- 3A. IMPLICATIONS -->
+    <div class="subsection" id="implications">
+      <h3 class="subsection-title"><span class="letter-badge">A</span> Implications &amp; Real-World Applications</h3>
+      <div class="grid grid-2">
+        <div class="card">
+          <strong>Literature as peaceful resistance</strong>
+          <p style="margin:8px 0 0;font-size:.94rem;">The book frames Rizal's central bet — that "the pen is mightier than the sword" — as a working strategy, not just a slogan: two novels did more to unify Filipino national consciousness than any single armed clash before 1896. That model (fiction and journalism exposing abuse to force political change) is the same logic behind investigative journalism and protest literature today.</p>
+        </div>
+        <div class="card">
+          <strong>Medicine in service of community</strong>
+          <p style="margin:8px 0 0;font-size:.94rem;">Rizal's ophthalmic practice in Hong Kong and Dapitan — including restoring his own mother's sight — and his study of local medicinal plants for patients who couldn't afford imported medicine show a recurring theme: technical skill deployed where it's needed most, not just where it's most profitable.</p>
+        </div>
+        <div class="card">
+          <strong>Engineering under real constraints</strong>
+          <p style="margin:8px 0 0;font-size:.94rem;">His Dapitan water system — designed and hand-built with no explosives, no government funding, and only his own knowledge of surveying — is cited by name in the book as an engineering feat admired by later professional engineers. It's a concrete example of solving an infrastructure problem with limited resources and materials at hand (see the worked example below).</p>
+        </div>
+        <div class="card">
+          <strong>Diaspora organizing</strong>
+          <p style="margin:8px 0 0;font-size:.94rem;">The Filipino circles Rizal built abroad — the Circulo Hispano-Filipino, Kidlat Club, Indios Bravos, the Asociación La Solidaridad — are early examples of overseas communities organizing around a shared national cause, a pattern still visible in migrant and diaspora advocacy today.</p>
+        </div>
+        <div class="card">
+          <strong>Land &amp; agrarian reform</strong>
+          <p style="margin:8px 0 0;font-size:.94rem;">Rizal's documented 1888 investigation into the Calamba hacienda's rent increases and eviction practices is one of the book's clearest case studies in using evidence-gathering to argue for tenants' rights against a powerful landowner — a template later land-reform advocacy in the Philippines would recognize.</p>
+        </div>
+        <div class="card">
+          <strong>National identity &amp; civic education</strong>
+          <p style="margin:8px 0 0;font-size:.94rem;">Because Rizal's life and writings now anchor a course required of Philippine college students, the book itself functions as civic infrastructure — an argument for why studying one life in this much depth is treated as a foundation of national identity.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3B. CRITICISMS / LIMITATIONS -->
+    <div class="subsection" id="criticisms">
+      <h3 class="subsection-title"><span class="letter-badge">B</span> Criticisms, Limitations &amp; Open Debates</h3>
+      <p class="subsection-lead">These are debates the book itself engages with directly — not criticisms invented for this guide.</p>
+      <div id="criticismsAccordion"></div>
+    </div>
+
+    <!-- 3C. CONCRETE EXAMPLES -->
+    <div class="subsection" id="concrete-examples">
+      <h3 class="subsection-title"><span class="letter-badge">C</span> Concrete Examples</h3>
+
+      <div class="card box box-example">
+        <div class="box-title">🔧 Worked Example — The Dapitan Water System</div>
+        <p><strong>Given:</strong> A mountain stream on the far side of the river from Dapitan town; no dynamite or blasting tools; a limited personal budget (funded in part by a single ₱500 fee from a grateful English patient); Rizal's Ateneo-issued surveyor's title (perito agrimensor) plus self-taught engineering reading.</p>
+        <p><strong>Process, step by step:</strong></p>
+        <ol class="bullet-list">
+          <li>Surveyed the stream's contour across the river from the town to plan a gravity-fed route rather than one requiring pumps.</li>
+          <li>Built the aqueduct's channel bottom out of fluted roof tiles salvaged from house roofs, instead of imported piping.</li>
+          <li>Sealed and covered the channel with concrete he made himself from lime burned out of sea coral — a locally available substitute for cement.</li>
+          <li>Where the route crossed gullies, he carried the line across on bamboo pipes, supported on rock or brick piers.</li>
+          <li>Extended the finished aqueduct several kilometers to a distribution reservoir supplying the town.</li>
+        </ol>
+        <p><strong>Result:</strong> American engineer H. F. Cameron later singled out the Dapitan system by name as proof of what "courage and tenacity" could build against adverse conditions with no explosives and no resources but the builder's own ingenuity.</p>
+      </div>
+
+      <div class="card box box-example" style="margin-top:16px;">
+        <div class="box-title">📄 Example — How thin "evidence" became a death sentence</div>
+        <p>At Rizal's 1896 court-martial, the prosecution's documentary case rested on 15 exhibits — among them a letter Antonio Luna wrote to Mariano Ponce, a Rizal letter to his own family, a poem ("Kundiman") attributed to him, and transcripts of Katipunan meetings shouting his name as a rallying cry, despite his having no part in planning them. None of it showed Rizal organizing or endorsing the armed uprising; his 12-point written defense pointed out, among other things, that he had explicitly advised the Katipunan's emissary against revolution just months earlier. The court convicted him anyway — a concrete illustration of a trial run to reach a predetermined verdict rather than to weigh evidence.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ==========================================================================
+     SECTION 4 — STRUCTURED STUDY MATERIALS
+     ========================================================================== -->
+<section class="section" id="study-materials" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">04 · Structured Study Materials</span>
+      <h2>The reference section</h2>
+      <p>Use this when you need the skeleton of the whole book at a glance, a process broken into steps, or a quick list of where this knowledge shows up outside the exam.</p>
+    </div>
+
+    <!-- 4A. OUTLINE -->
+    <div class="subsection" id="outline">
+      <h3 class="subsection-title"><span class="letter-badge">A</span> Study Guide Outline</h3>
+      <div class="card outline-card">
+        <div class="outline-block">
+          <div class="outline-h1">Prologue — Rizal and His Times</div>
+          <ul class="outline-list">
+            <li>1.1 The world of Rizal's times: European imperialism, unification of Italy &amp; Germany, the Suez Canal, Japan's opening</li>
+            <li>1.2 The Philippines of Rizal's times: eleven listed evils of Spanish colonial rule, from unstable administration to friar-owned haciendas and the Guardia Civil</li>
+          </ul>
+        </div>
+        <div class="outline-block">
+          <div class="outline-h1">Part I — Formation (Chapters 1–6)</div>
+          <ul class="outline-list">
+            <li>1.1 Advent of a national hero — parents, siblings, ancestry, birth (June 19, 1861)</li>
+            <li>1.2 Childhood years in Calamba — early memories, Concha's death, devotion to the Church</li>
+            <li>1.3 Early education in Calamba and Biñan — first teachers, the Gomburza martyrdom's impact</li>
+            <li>1.4 Scholastic triumphs at Ateneo de Manila (1872–77) — poems, drama, first romance (Segunda Katigbak)</li>
+            <li>1.5 Medical studies at the University of Santo Tomas (1877–82) — Dominican hostility, Leonor Rivera</li>
+            <li>1.6 In Sunny Spain (1882–85) — secret mission, Madrid life, the Luna–Hidalgo toast, degrees earned</li>
+          </ul>
+        </div>
+        <div class="outline-block">
+          <div class="outline-h1">Part II — Europe &amp; the Novels (Chapters 7–10)</div>
+          <ul class="outline-list">
+            <li>2.1 Paris to Berlin (1885–87) — ophthalmology training, Blumentritt friendship begins</li>
+            <li>2.2 <em>Noli Me Tangere</em> published in Berlin (1887) — writing, funding crisis, Viola's rescue, synopsis</li>
+            <li>2.3 Grand tour of Europe with Viola (1887) — Geneva, Rome, the Madrid Igorot exhibition protest</li>
+            <li>2.4 First homecoming (1887–88) — Calamba clinic, the storm over the <em>Noli</em>, agrarian exposé</li>
+          </ul>
+        </div>
+        <div class="outline-block">
+          <div class="outline-h1">Part III — The World Traveler &amp; Propagandist (Chapters 11–20)</div>
+          <ul class="outline-list">
+            <li>3.1 Hong Kong &amp; Macao (1888)</li>
+            <li>3.2 Romantic interlude in Japan (1888) — O-Sei-San</li>
+            <li>3.3 Visit to the United States (1888) — impressions, both admiring and critical</li>
+            <li>3.4 London (1888–89) — annotating Morga's <em>Sucesos</em>; La Solidaridad's honorary presidency</li>
+            <li>3.5 Second sojourn in Paris &amp; the Universal Exposition of 1889 — Kidlat Club, Indios Bravos</li>
+            <li>3.6 Brussels (1890) — defending the <em>Noli</em> against Barrantes</li>
+            <li>3.7 Misfortunes in Madrid (1890–91) — family land disputes, leadership frictions</li>
+            <li>3.8 Biarritz interlude &amp; romance with Nelly Boustead (1891)</li>
+            <li>3.9 <em>El Filibusterismo</em> published in Ghent (1891) — Ventura's rescue funding, synopsis</li>
+            <li>3.10 Ophthalmic surgeon in Hong Kong (1891–92) — Borneo colonization project, drafting the Liga's constitution</li>
+          </ul>
+        </div>
+        <div class="outline-block">
+          <div class="outline-h1">Part IV — Return, Exile &amp; Martyrdom (Chapters 21–25)</div>
+          <ul class="outline-list">
+            <li>4.1 Second homecoming &amp; La Liga Filipina (1892) — founding, arrest, deportation decree</li>
+            <li>4.2 Exile in Dapitan (1892–96) — medicine, school, water system, science, Josephine Bracken</li>
+            <li>4.3 Last trip abroad (1896) — Cuba volunteer offer, arrest at sea, confiscated diary</li>
+            <li>4.4 Last homecoming &amp; trial by Spanish military court — evidence, 12-point defense, verdict</li>
+            <li>4.5 Martyrdom at Bagumbayan (December 30, 1896) — final letters, death march, execution</li>
+          </ul>
+        </div>
+        <div class="outline-block">
+          <div class="outline-h1">Appendices — Works &amp; Writings</div>
+          <ul class="outline-list">
+            <li>A. "Who Made José Rizal Our Foremost National Hero, and Why?" (Esteban A. de Ocampo)</li>
+            <li>B. "Memoirs of a Student in Manila" — Rizal's own autobiographical fragment, penname P. Jacinto</li>
+            <li>C. "To the Young Women of Malolos" (1889) — his letter praising the Malolos women's fight for a school</li>
+            <li>D. "The Indolence of the Filipinos" — essay countering the "lazy native" stereotype with colonial-era causes</li>
+            <li>E. "The Philippines a Century Hence" — essay forecasting the colony's political future</li>
+            <li>F. "Last Farewell" (<em>Mi Último Adiós</em>) — the farewell poem written before his execution</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4B. STEP-BY-STEP PROCESSES -->
+    <div class="subsection" id="processes">
+      <h3 class="subsection-title"><span class="letter-badge">B</span> Step-by-Step Processes</h3>
+
+      <div class="process-card">
+        <div class="process-head">
+          <span class="process-icon">📚</span>
+          <div>
+            <div class="process-title">Process 1 — From Idea to Banned Bestseller: Publishing the <em>Noli</em></div>
+            <div class="process-purpose">Purpose: shows how a novel became the opening shot of the Propaganda Movement despite Rizal's own poverty and near-despair.</div>
+          </div>
+        </div>
+        <div class="process-conditions">
+          <strong>Needed conditions:</strong> a subject worth exposing (friar abuse and colonial injustice), enough Spanish literary skill to write convincingly, and — critically — enough money to print, which Rizal did not reliably have.
+        </div>
+        <ol class="process-steps">
+          <li><strong>Conceive the project collectively (Madrid, Jan. 1884).</strong> Rizal proposes a group novel about the Philippines at a Filipino reunion. <em>Why this step matters:</em> it shows he first tried collaboration — the group idea failed because his companions kept gambling and flirting instead of writing.</li>
+          <li><strong>Write alone, in stages, across three cities (1884–86).</strong> Begun in Madrid, roughly half of the second half finished in Paris (1885), the last fourth in Wilhelmsfeld, Germany (April–June 1886). <em>Why:</em> Rizal's travels for medical study didn't stop; the book had to fit around them.</li>
+          <li><strong>Revise under financial siege (Berlin, winter 1886).</strong> Sick, cold, and eating one cheap meal a day, Rizal makes final revisions and almost burns the manuscript in despair. <em>Common mistake to note:</em> assuming a masterpiece's survival was inevitable — it very nearly wasn't.</li>
+          <li><strong>Secure emergency funding.</strong> Dr. Maximo Viola arrives from the Philippines and lends Rizal the printing costs. <em>Why this step is necessary:</em> without an outside patron, the manuscript would likely have stayed unpublished.</li>
+          <li><strong>Cut costs by cutting content.</strong> Rizal deletes material — including a full chapter, "Elias and Salome" — purely to shorten the manuscript and lower the printing bill.</li>
+          <li><strong>Print and distribute (Berlin, Feb.–March 1887).</strong> The novel comes off the press March 21, 1887; Rizal immediately mails copies to Blumentritt and other friends.</li>
+          <li><strong>Survive the backlash.</strong> A UST faculty committee calls it heretical and subversive; a censorship commission recommends banning it outright — which only drives demand up and the black-market price with it.</li>
+        </ol>
+        <div class="box box-example" style="margin-top:14px;"><div class="box-title">Example</div>Rizal set the original price at five pesetas a copy (about one peso); once banned, it reportedly sold for as much as fifty pesos — a hundredfold jump purely from suppression driving demand.</div>
+      </div>
+
+      <div class="process-card">
+        <div class="process-head">
+          <span class="process-icon">⚖️</span>
+          <div>
+            <div class="process-title">Process 2 — Rizal's Court-Martial: Arrest to Verdict</div>
+            <div class="process-purpose">Purpose: shows exactly how a foregone conclusion was dressed up as a legal process.</div>
+          </div>
+        </div>
+        <div class="process-conditions">
+          <strong>Needed conditions (from the Spanish side):</strong> a legal-looking procedure, documentary "evidence" tying Rizal to unrest, and a military court willing to convict regardless of the strength of that evidence.
+        </div>
+        <ol class="process-steps">
+          <li><strong>Arrest at sea, en route to Spain (Oct. 1896).</strong> His diary is confiscated and searched; friends' attempt at a Singapore habeas-corpus rescue fails because the ship is legally a foreign warship.</li>
+          <li><strong>Detention at Fort Santiago (from Nov. 3, 1896).</strong> He is held while authorities torture other suspects — including his own brother Paciano — for statements against him; none is ever obtained.</li>
+          <li><strong>Preliminary investigation (Nov. 20, five days).</strong> Rizal is questioned by Judge Advocate Col. Francisco Olive but is not allowed to confront the witnesses testifying against him.</li>
+          <li><strong>Evidence assembled.</strong> 15 documentary exhibits (letters, a poem, meeting transcripts) plus testimony from a dozen witnesses — none showing direct involvement in planning the revolt.</li>
+          <li><strong>Court-martial convenes (Dec. 26, 1896).</strong> Seven Spanish military officers hear the prosecution demand death; defense counsel Lt. Taviel de Andrade argues for justice over vindictiveness.</li>
+          <li><strong>Rizal reads his own 12-point defense.</strong> Including that he had personally discouraged the Katipunan's emissary from revolting months earlier. <em>Common mistake to avoid:</em> assuming a strong defense changes the outcome in a rigged trial — it didn't.</li>
+          <li><strong>Verdict and sentence (Dec. 26–28).</strong> The court unanimously votes for death; Judge Advocate General de la Peña affirms it; Governor-General Polavieja signs the execution order for 7:00 a.m., December 30.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 4C. REAL-WORLD CONNECTIONS -->
+    <div class="subsection" id="real-world">
+      <h3 class="subsection-title"><span class="letter-badge">C</span> Real-World Connections</h3>
+      <div class="grid grid-3">
+        <div class="card">
+          <strong>🏫 School</strong>
+          <p style="margin:8px 0 0;font-size:.92rem;">Anchors the college-level "Rizal course" every Philippine higher-education student in the book's intended audience takes — this study guide's most direct use case.</p>
+        </div>
+        <div class="card">
+          <strong>🗓️ Everyday &amp; civic life</strong>
+          <p style="margin:8px 0 0;font-size:.92rem;">Rizal Day (Dec. 30), his image on currency and postage, and street/town/school names across the Philippines — the book notes no other Filipino hero comes close in sheer public commemoration.</p>
+        </div>
+        <div class="card">
+          <strong>🔬 Science</strong>
+          <p style="margin:8px 0 0;font-size:.92rem;">Three species he collected in Dapitan were named in his honor by European scientists: <em>Draco rizali</em> (a flying dragon lizard), <em>Apogonia rizali</em> (a beetle), and <em>Rhacophorus rizali</em> (a frog).</p>
+        </div>
+        <div class="card">
+          <strong>🛠️ Engineering</strong>
+          <p style="margin:8px 0 0;font-size:.92rem;">The Dapitan water system remains a textbook example of resourceful civil engineering under constraint — see the worked example above.</p>
+        </div>
+        <div class="card">
+          <strong>✍️ Literature &amp; journalism</strong>
+          <p style="margin:8px 0 0;font-size:.92rem;">The <em>Noli</em>/<em>Fili</em> model — fiction as documented social critique — is a direct ancestor of politically engaged Filipino literature and investigative journalism.</p>
+        </div>
+        <div class="card">
+          <strong>🗣️ Language</strong>
+          <p style="margin:8px 0 0;font-size:.92rem;">Rizal's command of roughly 22 languages, and his linguistic fieldwork in Dapitan (Bisayan, Subanun), model what serious multilingual, cross-cultural fluency looks like in practice.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ==========================================================================
+     SECTION 5 — INTERACTIVE LEARNING MODE ("TEACH ME")
+     ========================================================================== -->
+<section class="section" id="teach-me">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">05 · Interactive Learning Mode</span>
+      <h2>Teach Me</h2>
+      <p>A guided, one-question-at-a-time walkthrough. Type your own answer in your own words — this checks for the key idea, not exact wording — starting with recall and working up to application and judgment calls.</p>
+    </div>
+
+    <div class="card teach-card">
+      <div class="teach-progress-row">
+        <span id="teachProgressLabel">Question 1 of 8</span>
+        <div class="progress-track" style="flex:1;margin:0 14px;">
+          <div class="progress-fill" id="teachProgressFill"></div>
+        </div>
+        <span id="teachScoreLabel">0 correct</span>
+      </div>
+
+      <div id="teachQuestionArea">
+        <div class="teach-q-kicker" id="teachStageLabel">Warm-up</div>
+        <p class="teach-q-text" id="teachQuestionText"></p>
+        <textarea id="teachAnswerInput" class="teach-input" rows="3" placeholder="Type your answer here — a sentence or two is plenty..."></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn" id="teachSubmitBtn" onclick="submitTeachAnswer()">Submit Answer</button>
+          <button class="btn btn-outline" id="teachNextBtn" onclick="nextTeachQuestion()" style="display:none;">Next Question →</button>
+          <button class="btn btn-ghost" onclick="restartTeachMe()">↺ Restart Learning Session</button>
+        </div>
+        <div id="teachFeedback" class="teach-feedback"></div>
+      </div>
+
+      <div id="teachComplete" style="display:none;text-align:center;padding:20px 0;">
+        <h3 style="margin-bottom:8px;">Session complete 🎉</h3>
+        <p id="teachFinalMessage" style="color:var(--ink-soft);"></p>
+        <button class="btn" onclick="restartTeachMe()">↺ Start Over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Study guide generated from <em>Jose Rizal: Life, Works, and Writings</em> (2nd ed.) by Gregorio F. Zaide &amp; Sonia M. Zaide. For review purposes — always cross-check against your own copy of the book and your instructor's syllabus.</p>
+  </div>
+</footer>
+<!-- MAIN_END --></main>
+
+<!-- ==========================================================================
+     JAVASCRIPT — all interactivity, driven by data arrays below
+     ========================================================================== -->
+<script>
+/* ==========================================================================
+   DATA — GLOSSARY (Simple Explanations)
+   ========================================================================== */
+const glossaryTerms = [
+  {
+    term: "Ilustrado",
+    plain: "Literally \"enlightened one.\" Think of it as the 19th-century Filipino version of a Europe-educated professional class — young, well-off Filipinos who studied abroad, came back (or stayed abroad) full of new ideas, and became the natural leaders of the reform campaign.",
+    formal: "Rizal, Marcelo H. del Pilar, Graciano Lopez Jaena, and Mariano Ponce were all ilustrados; the book treats this class as the engine of the Propaganda Movement."
+  },
+  {
+    term: "The \"Eleven Evils\" of Spanish Rule",
+    plain: "The Prologue's own checklist of what was wrong with colonial government in Rizal's lifetime — basically the reasons reform (and eventually revolution) felt necessary.",
+    formal: "Instability of colonial administration, corrupt officialdom, no Philippine representation in the Spanish Cortes, human rights denied to Filipinos, no equality before the law, maladministration of justice, racial discrimination, frailocracy (friar political power), forced labor (polo y servicio), friar-owned haciendas, and the Guardia Civil."
+  },
+  {
+    term: "Propaganda Movement",
+    plain: "Not \"propaganda\" in the modern negative sense — this was a peaceful lobbying campaign. Educated Filipinos in Spain wrote, published, and petitioned for legal reforms rather than independence.",
+    formal: "Centered on the newspaper La Solidaridad (founded 1889) and organizations like the Asociación La Solidaridad, of which Rizal was honorary president; its goals included Philippine representation in the Cortes, secularization of parishes, and equal rights under the law."
+  },
+  {
+    term: "Filibustero / El Filibusterismo",
+    plain: "\"Filibustero\" was the label Spanish authorities slapped on anyone they considered a dangerous separatist or subversive. Rizal titled his second novel with the very word used to smear people like him.",
+    formal: "The title plays directly on the accusation; the novel's foreword and warning (cut from the printed edition to save costs) address this framing head-on."
+  },
+  {
+    term: "Cavite Mutiny & GomBurZa (1872)",
+    plain: "A brief, small mutiny by soldiers and arsenal workers in Cavite over lost pay privileges — but Spanish authorities blew it up into an \"independence plot\" to get rid of three priests who had been campaigning to let Filipino clergy run their own parishes.",
+    formal: "Fathers Mariano Gomez, Jose Burgos, and Jacinto Zamora (GomBurZa) were executed Feb. 17, 1872. Paciano, Burgos's student and confidant, brought the news home to an 11-year-old Rizal — an event the book treats as foundational to Rizal's later mission."
+  },
+  {
+    term: "La Liga Filipina vs. the Katipunan",
+    plain: "Easy to mix up because both were founded in 1892 by Filipino patriots — but they wanted very different things. Liga = legal civic reform club. Katipunan = secret society built for armed revolution.",
+    formal: "Rizal founded La Liga Filipina in Tondo on July 3, 1892, as a mutual-aid and reform league; it collapsed almost immediately when he was arrested days later. Andres Bonifacio's Katipunan, founded separately that same July, absorbed much of the frustrated energy and launched the armed 1896 Revolution — a revolution Rizal himself considered premature."
+  },
+  {
+    term: "Noli Me Tangere (the title)",
+    plain: "Latin for \"Touch Me Not.\" It's a Biblical reference, not something Rizal invented.",
+    formal: "Rizal told a friend the phrase came from the Gospel of Luke — but the book notes he actually misremembered his own source: it's the Gospel of John (20:13–17), Christ's words to Mary Magdalene after the Resurrection."
+  },
+  {
+    term: "Annotating Morga's Sucesos",
+    plain: "Rizal's biggest research project in London: taking a 300-year-old Spanish colonial history book and adding his own footnotes to it — essentially fact-checking and reframing it to show Filipinos had an advanced, organized civilization before Spain ever arrived.",
+    formal: "Antonio de Morga's Sucesos de las Islas Filipinas (Mexico, 1609) was, in Rizal's judgment, the most reliable early colonial history; his annotated edition became one of the intellectual foundations of the Propaganda Movement's argument against the \"backward native\" stereotype."
+  },
+  {
+    term: "The Retraction Controversy",
+    plain: "A long-running argument over whether Rizal signed a document retracting his anti-Catholic and Masonic views shortly before his execution.",
+    formal: "The book states plainly that the question is unresolved and, in its own words, calling the debate \"futile\": no evidence will fully convince either side, and — either way — it doesn't change the historical fact of his martyrdom or his standing as national hero."
+  },
+  {
+    term: "Kidlat Club, Indios Bravos & the R.D.L.M. Society",
+    plain: "Three social/patriotic circles Rizal organized among Filipinos in Paris, each with a different flavor.",
+    formal: "Kidlat Club (\"lightning\" in Tagalog) was a short-lived social club during the 1889 Paris Exposition. Indios Bravos (\"Brave Indians\") reclaimed a slur — inspired by watching proud American Indian performers at the Exposition — and pushed members to excel physically and intellectually. The R.D.L.M. Society was more secretive, patterned loosely on Freemasonry, believed to stand for Redención de los Malayos (\"Redemption of the Malays\")."
+  }
+];
+
+/* ==========================================================================
+   DATA — CRITICISMS / OPEN DEBATES (Deep Analysis)
+   ========================================================================== */
+const criticismsData = [
+  {
+    title: "Was Rizal's hero status \"manufactured\" by the American colonial government?",
+    body: "Appendix A takes this claim on directly, since American Governor-General William Howard Taft's era is sometimes credited with elevating Rizal above more militant heroes like Bonifacio. The book's counter-evidence is that foreign and Filipino admiration for Rizal — Blumentritt calling him the greatest product of the Malayan race, Napoleon Kheil's praise, Dr. Reinhold Rost's \"a pearl of a man,\" and Wenceslao Retana's assessment — was already on record while Rizal was alive, years before the American period began. The debate is worth knowing, but the book comes down firmly against the \"made-to-order hero\" theory."
+  },
+  {
+    title: "Rizal or Bonifacio: who is the \"greater\" hero?",
+    body: "Some argue the title of foremost national hero should belong to Andres Bonifacio, who actually led the armed fight for independence, rather than to a reformist who opposed the 1896 uprising as premature. The book (leaning on historian Rafael Palma's argument) takes the position that Bonifacio's revolution was essentially the consequence of an intellectual and moral awakening that Rizal's writing had already produced — making Rizal's contribution the deeper, causal one, even if Bonifacio's was more immediately visible. This is a real, ongoing debate in Philippine historiography, not a settled fact — worth forming your own view on."
+  },
+  {
+    title: "Did Rizal retract his views before dying?",
+    body: "As covered in the glossary above: unresolved, and the book itself declines to adjudicate it, arguing it doesn't change his historical significance either way. Worth knowing this is contested rather than assuming either version is proven."
+  },
+  {
+    title: "Even primary sources need checking — Zaide corrects Rizal's own dedication",
+    body: "In El Filibusterismo's dedication, Rizal himself misstated GomBurZa's ages and the exact date of their execution. Zaide flags and corrects these errors in the text. It's a useful reminder that even a document written by the person who lived through an event can contain factual slips that later historians have to check against the record."
+  },
+  {
+    title: "A biography written with a civic mission",
+    body: "This book was written for — and now anchors — a Philippine college course built specifically to teach Rizal's life and works. That gives it real strengths (depth, access to Rizaliana documents, clear narrative) but also a point of view: entire sections (Appendix A, and passages defending Rizal over Bonifacio) are explicitly persuasive, arguing for Rizal's supremacy as hero rather than presenting a neutral outside assessment. Reading those sections as one strong argument in an ongoing scholarly conversation, rather than as simple settled fact, is the more careful way to study them."
+  }
+];
+
+/* ==========================================================================
+   DATA — PRACTICE QUESTIONS (10: 3 easy / 4 medium / 3 hard)
+   ========================================================================== */
+const practiceQuestions = [
+  {
+    difficulty:"easy", type:"Multiple Choice",
+    question:"In what town was José Rizal born on June 19, 1861? (A) Biñan (B) Calamba (C) Dapitan (D) Manila",
+    answer:"(B) Calamba, Laguna."
+  },
+  {
+    difficulty:"easy", type:"True / False",
+    question:"True or False: Rizal used the pen name \"P. Jacinto\" when writing his own student memoirs, later published as Appendix B.",
+    answer:"True — \"Memoirs of a Student in Manila\" was written under the penname P. Jacinto, one of several pen names Rizal used (others included Laong-Laan and Dimas-Alang)."
+  },
+  {
+    difficulty:"easy", type:"Short Answer",
+    question:"Name Rizal's two published novels and the year each first came off the press.",
+    answer:"Noli Me Tangere (Berlin, March 1887) and El Filibusterismo (Ghent, September 1891)."
+  },
+  {
+    difficulty:"medium", type:"Multiple Choice",
+    question:"Who personally financed the printing of Noli Me Tangere when Rizal was penniless in Berlin? (A) Marcelo H. del Pilar (B) Maximo Viola (C) Valentin Ventura (D) José Ma. Basa",
+    answer:"(B) Dr. Maximo Viola. (Careful — Valentin Ventura is the one who later rescued El Filibusterismo's printing in Ghent; the two are easy to mix up.)"
+  },
+  {
+    difficulty:"medium", type:"Short Answer",
+    question:"What 1872 event does the book repeatedly connect to Rizal's lifelong \"vow\" to fight injustice?",
+    answer:"The execution of Fathers Mariano Gomez, José Burgos, and Jacinto Zamora (GomBurZa) after the Cavite Mutiny — news Paciano brought home to an 11-year-old Rizal."
+  },
+  {
+    difficulty:"medium", type:"Multiple Choice",
+    question:"What organization did Rizal found in Tondo, Manila on July 3, 1892? (A) Katipunan (B) La Solidaridad (C) La Liga Filipina (D) Indios Bravos",
+    answer:"(C) La Liga Filipina, days before his arrest and deportation to Dapitan."
+  },
+  {
+    difficulty:"medium", type:"Application",
+    question:"Rizal registered at the Ateneo Municipal under the surname \"Rizal\" instead of his family's usual surname, \"Mercado.\" Based on the book, explain why.",
+    answer:"Because \"Mercado\" had come under Spanish suspicion — Paciano had used that name at the College of San José and was known to authorities as Father Burgos's student and confidant, so registering under a different family surname distanced young José from that association."
+  },
+  {
+    difficulty:"hard", type:"Analysis",
+    question:"According to Appendix A, why does the book argue that Rizal — rather than Bonifacio — deserves recognition as the greatest Filipino hero, even though Bonifacio led the actual armed revolution?",
+    answer:"The book (drawing on historian Rafael Palma) argues that Bonifacio's revolution was essentially the effect of a deeper cause: the intellectual and spiritual awakening that Rizal's writing had already produced. In this framing, \"the pen\" prepared the ground that \"the sword\" only carried out, making Rizal's contribution more foundational even though it was less immediately visible than an armed uprising. The book also notes that Rizal's international recognition (Blumentritt, foreign scholars) predates any American colonial involvement, countering the theory that his hero status was externally manufactured."
+  },
+  {
+    difficulty:"hard", type:"Application / Problem-Solving",
+    question:"Governor-General Despujol's 1892 deportation decree gave several reasons for exiling Rizal. Pick two of them and evaluate, using details from the book, whether the accusation actually matches what Rizal wrote or did.",
+    answer:"Two good choices: (1) The claim that \"Pobres Frailes\" handbills found in his luggage proved subversive intent — Rizal denied ownership and pointed out the same luggage had already passed through customs inspection in Manila without incident, suggesting the leaflets may have been planted. (2) The claim that El Filibusterismo's title page called for \"separation from the mother country\" — that specific phrase actually comes from the inscription Ferdinand Blumentritt wrote on the title page, not from Rizal's own words, making it a shaky basis for judging Rizal's personal intent. Both cases show the deportation decree treating loosely-connected or misattributed material as settled proof."
+  },
+  {
+    difficulty:"hard", type:"Short Essay",
+    question:"Explain what Rizal meant by his \"secret mission\" when he left for Spain in 1882, and give one piece of evidence from later in the book that shows he kept pursuing it throughout his years abroad.",
+    answer:"His \"secret mission,\" approved by Paciano and disclosed only to a small circle before he sailed, was to closely observe European life, culture, government, and law so he could better prepare to help free his own people from Spanish tyranny — not simply to finish his medical degree. Evidence he kept pursuing it: his ten months annotating Morga's Sucesos de las Islas Filipinas in the British Museum specifically to document that Filipinos had an advanced civilization before colonization, and his public toast defending Luna and Hidalgo's art as proof that \"genius knows no country\" — both direct attempts to reshape how Europeans (and Filipinos) understood Filipino capability."
+  }
+];
+
+/* ==========================================================================
+   DATA — INTERACTIVE QUIZ (10 multiple choice)
+   ========================================================================== */
+const quizQuestions = [
+  {
+    question:"What was the name of Rizal's mother?",
+    options:["Teodora Alonso Realonda","Trinidad Rizal","Josefa Alonso","Narcisa Mercado"],
+    correctIndex:0,
+    explanation:"Teodora Alonso Realonda (1826–1911) — educated, literary, and imprisoned for over two years on a fabricated charge."
+  },
+  {
+    question:"Where did Rizal complete four years of medical study before leaving for Spain in 1882?",
+    options:["Ateneo Municipal","University of Santo Tomas","Universidad Central de Madrid","University of Paris"],
+    correctIndex:1,
+    explanation:"The University of Santo Tomas (UST), where he felt Dominican hostility and racial discrimination — part of why he chose to finish his studies in Spain instead."
+  },
+  {
+    question:"In which city was Noli Me Tangere printed and first published?",
+    options:["Heidelberg","Munich","Berlin","Wilhelmsfeld"],
+    correctIndex:2,
+    explanation:"Berlin — printed in early 1887 with funding from Dr. Maximo Viola, after Rizal wrote its final chapters in Wilhelmsfeld the year before."
+  },
+  {
+    question:"Who was Rizal's closest foreign friend and correspondent — an Austrian ethnologist he never actually met until years into their friendship?",
+    options:["Maximo Viola","Ferdinand Blumentritt","Mariano Ponce","Marcelo H. del Pilar"],
+    correctIndex:1,
+    explanation:"Ferdinand Blumentritt, whom Rizal first wrote to in 1886 after hearing of his interest in Philippine languages."
+  },
+  {
+    question:"Where was Rizal building a successful ophthalmic practice right before his second homecoming and the founding of La Liga Filipina?",
+    options:["Singapore","Macao","Hong Kong","London"],
+    correctIndex:2,
+    explanation:"Hong Kong (1891–92) — where his family had also reunited with him after being persecuted in Calamba."
+  },
+  {
+    question:"Which of the following was NOT one of Governor-General Despujol's stated reasons for deporting Rizal in 1892?",
+    options:["Publishing anti-friar writings abroad","Possessing \"Pobres Frailes\" handbills","Personally organizing the Katipunan","The dedication and framing of El Filibusterismo"],
+    correctIndex:2,
+    explanation:"He had no role in founding the Katipunan — that was Andres Bonifacio's secret society, formed separately in July 1892."
+  },
+  {
+    question:"Who financed completion of El Filibusterismo's printing in Ghent after Rizal's own funds ran out?",
+    options:["Maximo Viola","Valentin Ventura","José Ma. Basa","Antonio Luna"],
+    correctIndex:1,
+    explanation:"Valentin Ventura — Rizal later gave him the original manuscript in gratitude. (Viola funded the first novel; Ventura funded the second.)"
+  },
+  {
+    question:"What profession funded much of Rizal's community projects — the water system, lighting, and school — during his Dapitan exile?",
+    options:["Selling paintings","Practicing as an ophthalmic surgeon","Teaching Spanish to soldiers","Publishing newspaper articles"],
+    correctIndex:1,
+    explanation:"He practiced medicine, especially eye surgery — one grateful English patient's ₱500 fee funded Dapitan's coconut-oil street lighting system."
+  },
+  {
+    question:"Which Katipunan emissary traveled to Dapitan in June 1896 to seek Rizal's support for revolution?",
+    options:["Andres Bonifacio","Emilio Jacinto","Dr. Pio Valenzuela","Deodato Arellano"],
+    correctIndex:2,
+    explanation:"Dr. Pio Valenzuela, who arrived June 21, 1896 — Rizal told him the uprising was premature."
+  },
+  {
+    question:"Where was Rizal executed on the morning of December 30, 1896?",
+    options:["Fort Santiago","Bagumbayan Field (now Luneta / Rizal Park)","Intramuros Plaza","Malacañang gardens"],
+    correctIndex:1,
+    explanation:"Bagumbayan Field, at 7:03 a.m. — he was held at Fort Santiago beforehand and marched to Bagumbayan for the execution itself."
+  }
+];
+
+/* ==========================================================================
+   DATA — CRITICAL THINKING (5)
+   ========================================================================== */
+const criticalThinkingQuestions = [
+  {
+    question:"Compare Rizal's \"reform through writing and petition\" approach with Bonifacio's \"armed revolution\" approach. Why did Rizal call the 1896 uprising premature — and do you find that reasoning convincing given what actually happened next?",
+    discussion:"Consider: Rizal's stated conditions for a viable revolution were popular readiness and adequate arms/funds — by his own account, neither existed yet in mid-1896. Yet the uprising, though costly, did ultimately help end over three centuries of Spanish rule (even if a new colonial power, the United States, followed). Ask yourself whether \"premature\" should be judged by short-term cost or long-term outcome, and whether Rizal's caution reflects sound strategic judgment or a reformist's underestimation of what an underground movement could achieve."
+  },
+  {
+    question:"Rizal's annotation of Morga's Sucesos and his essays rebutting the \"indolent native\" stereotype are evidence-based counter-arguments against colonial propaganda. What makes evidence-based rebuttal an effective — or limited — tool against a stereotype backed by institutional power?",
+    discussion:"Consider: evidence can shift minds among readers already open to persuasion (foreign scholars, sympathetic Spaniards), but institutional power doesn't require winning the argument — the friars and colonial officials could simply ban the books and continue as before. Weigh whether Rizal's approach worked because it was persuasive, or because it slowly built a body of Filipino readers who no longer needed convincing."
+  },
+  {
+    question:"The book describes Noli Me Tangere as \"a work of the heart\" and El Filibusterismo as \"a work of the head.\" Compare how each novel tries to move readers toward the same broad goal through different emotional strategies.",
+    discussion:"Consider: the Noli builds sympathy through romance, family tragedy (Sisa, Elias), and a hopeful reformist protagonist (Ibarra) who still believes change is possible within the system. The Fili replaces that hope with Simoun's bitterness and a conspiracy built on despair, ending in violence and a a deathbed meditation on what real change requires. Which strategy do you think is more persuasive to a reader — and does an author gain or lose credibility by shifting tone so sharply between two connected books?"
+  },
+  {
+    question:"Spanish authorities executed Rizal expecting it to remove a threat. Using the book's own account of the aftermath, evaluate whether the execution achieved its intended effect or backfired.",
+    discussion:"Consider: the book frames the execution as accelerating rather than ending the Revolution already underway, and as cementing Rizal's status as martyr rather than erasing his influence. Think about why public executions of prominent figures often produce this backfire effect — what does that suggest about the limits of trying to silence an idea by punishing the person who voiced it?"
+  },
+  {
+    question:"Appendices D and E collect Rizal's essays on Filipino \"indolence\" and on the Philippines' likely future. Pick one claim from either essay and assess, using what you know of later Philippine history, how accurate or limited Rizal's diagnosis or prediction turned out to be.",
+    discussion:"Consider, for example, Rizal's argument in \"The Philippines a Century Hence\" that continued Spanish misrule would eventually force change, or his prediction (voiced by more than one contemporary — Jagor among them) that the Philippines might not simply remain a Spanish colony indefinitely. Weigh what he got right (colonial rule did end within his imagined century), what he could not have fully anticipated (a second colonial power, the United States, stepping in), and what that gap tells you about the limits of political forecasting from inside a colonial system."
+  }
+];
+
+/* ==========================================================================
+   DATA — FLASHCARDS
+   ========================================================================== */
+const flashcardsData = [
+  {front:"José Rizal", back:"Filipino physician, novelist, linguist, and reformist (1861–1896); executed at Bagumbayan Dec. 30, 1896; the Philippines' foremost national hero."},
+  {front:"Francisco Mercado Rizal", back:"Rizal's father; tenant-farmer of the Dominican-owned Calamba hacienda; born in Biñan, 1818, died 1898."},
+  {front:"Teodora Alonso Realonda", back:"Rizal's mother; educated and literary; imprisoned 1871–74 on a fabricated poisoning charge; died 1911 at 85."},
+  {front:"Paciano Rizal", back:"Rizal's older brother, financier, and closest confidant; brought young José the news of GomBurZa's execution; later a Revolution general; tortured but never implicated his brother."},
+  {front:"Segunda Katigbak", back:"Rizal's first romance, met through his grandmother in Manila shortly after his Ateneo graduation; the romance never fully blossomed."},
+  {front:"Leonor Rivera", back:"Rizal's longtime fiancée during his UST and Spain years; often cited as an inspiration for Maria Clara in the Noli; eventually married an Englishman."},
+  {front:"O-Sei-San (Seiko Usui)", back:"Rizal's romance during his 45-day stay in Japan, 1888; they parted when he continued his voyage to the United States."},
+  {front:"Nellie (Nelly) Boustead", back:"Woman Rizal courted in Biarritz, France, in 1891; the courtship did not lead to marriage."},
+  {front:"Josephine Bracken", back:"Irish-Filipina companion Rizal met in Dapitan; effectively his common-law wife; present at his execution; their infant son Francisco lived only three hours."},
+  {front:"Noli Me Tangere", back:"Rizal's first novel, \"Touch Me Not\"; published Berlin, March 1887; exposed friar abuse and colonial injustice through the story of Crisostomo Ibarra."},
+  {front:"El Filibusterismo", back:"Rizal's second, darker novel; published Ghent, September 1891; follows Simoun (Ibarra transformed) plotting revenge; dedicated to GomBurZa."},
+  {front:"GomBurZa", back:"Fathers Mariano Gomez, José Burgos, and Jacinto Zamora — secular priests executed February 17, 1872 after the Cavite Mutiny; their deaths shaped Rizal's lifelong mission."},
+  {front:"La Liga Filipina", back:"Civic mutual-aid and reform league Rizal founded in Tondo, Manila, July 3, 1892; dissolved almost immediately after his arrest days later."},
+  {front:"La Solidaridad", back:"Fortnightly newspaper founded in Barcelona, 1889, by Graciano Lopez Jaena; the mouthpiece of the peaceful Propaganda Movement."},
+  {front:"Katipunan", back:"Secret revolutionary society founded by Andres Bonifacio, July 1892; launched the armed Philippine Revolution in August 1896."},
+  {front:"Andres Bonifacio", back:"Founder and leader of the Katipunan, called \"the Great Plebeian\"; led the armed revolution that Rizal considered premature."},
+  {front:"Ferdinand Blumentritt", back:"Austrian ethnologist and Rizal's closest foreign friend and correspondent for a decade, beginning with a 1886 letter about Philippine languages."},
+  {front:"Maximo Viola", back:"Filipino physician-friend who personally financed the printing of Noli Me Tangere when Rizal was penniless in Berlin, winter 1886."},
+  {front:"Valentin Ventura", back:"Filipino friend in Paris who financed completion of El Filibusterismo's printing in Ghent after Rizal's funds ran out."},
+  {front:"Fort Santiago", back:"Manila fortress where Rizal was imprisoned before his court-martial and execution in late 1896."},
+  {front:"Bagumbayan Field", back:"Execution site, now Luneta / Rizal Park; Rizal was shot by firing squad here at 7:03 a.m., December 30, 1896."},
+  {front:"Dapitan", back:"Remote Mindanao town where Rizal was exiled without trial, 1892–96; site of his clinic, school, farm, and hand-built water system."},
+  {front:"Mi Último Adiós (\"Last Farewell\")", back:"Rizal's untitled farewell poem, hidden for his family to find before his execution; later titled by Fr. Mariano Dacanay."},
+  {front:"Sucesos de las Islas Filipinas", back:"1609 history by Antonio de Morga; Rizal annotated it in London to document an advanced pre-colonial Filipino civilization."},
+  {front:"Propaganda Movement", back:"Peaceful reform campaign (c. 1872–1896) led by Filipino ilustrados abroad, seeking legal changes — not independence — through writing and petition."},
+  {front:"Cavite Mutiny (1872)", back:"Brief uprising by soldiers and workers at the Cavite arsenal; Spanish authorities used it as pretext to execute GomBurZa."},
+  {front:"Ilustrado", back:"\"Enlightened one\" — the educated, often Europe-trained Filipino professional class (Rizal, del Pilar, Lopez Jaena, Ponce) that led the reform movement."},
+  {front:"The Dapitan Water System", back:"Rizal's hand-built aqueduct supplying clean water to Dapitan — fluted-tile channel, coral-lime concrete, bamboo pipe crossings — praised by name by American engineer H. F. Cameron."}
+];
+
+/* ==========================================================================
+   DATA — TEACH ME (progressive Q&A)
+   ========================================================================== */
+const teachMeQuestions = [
+  {
+    stage:"Warm-up",
+    question:"In what year and town was José Rizal born?",
+    keywords:[["1861"],["calamba"]],
+    minMatch:2,
+    hint:"Think Laguna province, and the same year Czar Alexander II freed the Russian serfs.",
+    explanation:"Rizal was born June 19, 1861, in Calamba, Laguna — four months before the American Civil War even began, as the Prologue likes to point out."
+  },
+  {
+    stage:"Warm-up",
+    question:"What are the titles of Rizal's two novels?",
+    keywords:[["noli"],["filibusterismo","fili"]],
+    minMatch:2,
+    hint:"One means \"Touch Me Not\" in Latin; the sequel's title plays on the Spanish word for a dangerous subversive.",
+    explanation:"Noli Me Tangere (1887) and El Filibusterismo (1891) — the first exposes colonial injustice through Ibarra's story, the second is darker and more political, following Simoun's plot for revenge."
+  },
+  {
+    stage:"Recall",
+    question:"Which three priests were executed in 1872, and how is that event connected to Rizal's own outlook, according to the book?",
+    keywords:[["gomez","burgos","zamora","gomburza"]],
+    minMatch:1,
+    hint:"Their initials, put together, form a name you've probably seen shortened to a six-letter word starting with \"Gom.\"",
+    explanation:"Fathers Gomez, Burgos, and Zamora (GomBurZa) were executed after the Cavite Mutiny; Paciano brought the story home to an 11-year-old Rizal, and the book treats it as a foundational moment that helped shape his later mission — he even dedicated El Filibusterismo to their memory."
+  },
+  {
+    stage:"Application",
+    question:"Rizal called his 1882 departure for Spain partly a \"secret mission.\" In your own words, what was that mission actually for?",
+    keywords:[["observ"],["europe"],["prepar","study"],["liberat","free","help"]],
+    minMatch:2,
+    hint:"It wasn't just about finishing his medical degree — think about what he planned to do with everything he learned about how European countries were run.",
+    explanation:"Approved by Paciano before he left, the mission was to closely observe European life, culture, government, and law so he could come back better equipped to help free the Philippines from Spanish rule — not simply to complete his studies."
+  },
+  {
+    stage:"Application",
+    question:"Rizal was a trained physician, yet in Dapitan he spent enormous effort on a water system and a school rather than only on medical practice. Why, based on what the book describes?",
+    keywords:[["communit"],["town","people","dapitan"],["educat","school","water","develop"]],
+    minMatch:2,
+    hint:"Think about how he described his own goal to Father Pastells when he arrived — it wasn't just to survive his exile quietly.",
+    explanation:"Rizal told Fr. Pastells he wanted to do all he could for the town. He treated his exile as an opportunity to put his broader ideas about education, civic development, and community welfare into direct practice — not just to wait it out."
+  },
+  {
+    stage:"Critical Thinking",
+    question:"Rizal told the Katipunan's emissary in 1896 that revolution was premature. Was he right or wrong to think so, in your view — and why?",
+    keywords:[["premature","ready","arms","funds","people"]],
+    minMatch:1,
+    hint:"There's no single \"correct\" answer here — but try to state the specific conditions Rizal said were missing before you judge whether he was right.",
+    explanation:"Rizal's stated reasons were that the people weren't yet ready and that arms and funds needed to be secured first. Reasonable people disagree on whether that caution reflected sound judgment or underestimated what an underground movement could pull off — the important thing is grounding your opinion in his actual stated reasoning rather than hindsight alone."
+  },
+  {
+    stage:"Critical Thinking",
+    question:"The book argues Rizal's execution \"backfired\" on the Spanish authorities. What does that mean here, and what evidence from the book supports it?",
+    keywords:[["revolution","ignit","fuel","accelerat","hero","martyr"]],
+    minMatch:1,
+    hint:"Ask what the Spanish authorities wanted the execution to accomplish, then ask what actually happened to the Revolution and to Rizal's reputation afterward.",
+    explanation:"\"Backfired\" means the execution didn't suppress the movement Rizal represented — it energized it. The book frames his martyrdom as fuel for the ongoing Revolution rather than a deterrent, and it cemented (rather than erased) his standing as a national symbol."
+  },
+  {
+    stage:"Critical Thinking",
+    question:"Appendix A directly argues against the idea that Americans invented Rizal's hero status. Why does this question matter for how Filipinos understand their own national identity?",
+    keywords:[["identity","own","independent","authentic","american","credit"]],
+    minMatch:1,
+    hint:"Think about the difference between a hero a nation chooses for itself and a hero a colonial power hands it — why would that distinction matter to national pride?",
+    explanation:"If Rizal's hero status were externally manufactured, it would suggest Filipino national identity was partly shaped by a colonizer's convenience rather than by Filipinos' own judgment. The book's insistence on pre-American, homegrown and international recognition is really an argument that this particular piece of national identity belongs authentically to Filipinos themselves."
+  }
+];
+
+/* ==========================================================================
+   THEME TOGGLE (in-memory only — persists while the page stays open)
+   ========================================================================== */
+let isDark = false;
+function toggleTheme(){
+  isDark = !isDark;
+  document.documentElement.classList.toggle('dark', isDark);
+  document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+  document.getElementById('themeLabel').textContent = isDark ? 'Light mode' : 'Dark mode';
+}
+
+/* ==========================================================================
+   NAV — active link highlight on scroll
+   ========================================================================== */
+function initNavHighlight(){
+  const sections = document.querySelectorAll('main section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  if(!('IntersectionObserver' in window)) return;
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const link = document.querySelector('.nav-links a[href="#'+entry.target.id+'"]');
+        if(link) link.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-35% 0px -55% 0px'});
+  sections.forEach(s=>obs.observe(s));
+}
+
+/* ==========================================================================
+   ACCORDION (shared by Glossary + Criticisms)
+   ========================================================================== */
+function buildAccordion(containerId, items, renderBody){
+  const container = document.getElementById(containerId);
+  container.innerHTML = items.map((item,i)=>`
+    <div class="accordion-item" id="${containerId}-item-${i}">
+      <div class="accordion-header" onclick="toggleAccordion('${containerId}-item-${i}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'){toggleAccordion('${containerId}-item-${i}')}">
+        <span>${item.title}</span>
+        <span class="accordion-chevron" aria-hidden="true">▾</span>
+      </div>
+      <div class="accordion-body">${renderBody(item)}</div>
+    </div>
+  `).join('');
+}
+function toggleAccordion(id){
+  const item = document.getElementById(id);
+  const body = item.querySelector('.accordion-body');
+  item.classList.toggle('open');
+  body.style.maxHeight = item.classList.contains('open') ? (body.scrollHeight + 20) + 'px' : null;
+}
+function initGlossary(){
+  buildAccordion('glossaryAccordion', glossaryTerms.map(t=>({title:t.term, plain:t.plain, formal:t.formal})), (item)=>`
+    <p>${item.plain}</p>
+    <p style="margin-bottom:0;color:var(--ink-soft);font-size:.9rem;"><strong>In the book's own terms:</strong> ${item.formal}</p>
+  `);
+}
+function initCriticisms(){
+  buildAccordion('criticismsAccordion', criticismsData.map(c=>({title:c.title, body:c.body})), (item)=>`
+    <p style="margin-bottom:0;">${item.body}</p>
+  `);
+}
+
+/* ==========================================================================
+   PRACTICE QUESTIONS
+   ========================================================================== */
+function initPractice(){
+  const container = document.getElementById('practiceContainer');
+  container.innerHTML = practiceQuestions.map((q,i)=>`
+    <div class="pq-item">
+      <div class="pq-head">
+        <span class="pq-num">Q${i+1}.</span>
+        <span class="tag tag-${q.difficulty}">${q.difficulty}</span>
+        <span class="tag tag-type">${q.type}</span>
+      </div>
+      <p class="pq-question">${q.question}</p>
+      <button class="btn btn-outline btn-sm pq-reveal-btn" onclick="toggleAnswer(${i}, this)">Show Answer</button>
+      <div class="box box-answer" id="pq-answer-${i}" style="display:none;">
+        <div class="box-title">✓ Answer</div>
+        <p style="margin-bottom:0;">${q.answer}</p>
+      </div>
+    </div>
+  `).join('');
+}
+function toggleAnswer(i, btn){
+  const el = document.getElementById('pq-answer-'+i);
+  const showing = el.style.display !== 'none';
+  el.style.display = showing ? 'none' : 'block';
+  btn.textContent = showing ? 'Show Answer' : 'Hide Answer';
+}
+
+/* ==========================================================================
+   QUIZ
+   ========================================================================== */
+let quizAnswers = new Array(quizQuestions.length).fill(null);
+function initQuiz(){
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = quizQuestions.map((q,i)=>`
+    <div class="quiz-item">
+      <div class="quiz-q"><span>${i+1}.</span><span>${q.question}</span></div>
+      <div class="quiz-options">
+        ${q.options.map((opt,j)=>`
+          <label class="quiz-option" id="quiz-${i}-opt-${j}">
+            <input type="radio" name="quiz-${i}" value="${j}" onchange="selectQuizAnswer(${i},${j})">
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback-${i}"></div>
+    </div>
+  `).join('');
+}
+function selectQuizAnswer(qIndex, optIndex){
+  quizAnswers[qIndex] = optIndex;
+}
+function checkQuiz(){
+  const unanswered = [];
+  quizQuestions.forEach((q,i)=>{ if(quizAnswers[i]===null) unanswered.push(i+1); });
+  if(unanswered.length>0){
+    alert('Please answer every question before checking. Missing: Q' + unanswered.join(', Q'));
+    return;
+  }
+  let score = 0;
+  quizQuestions.forEach((q,i)=>{
+    const isCorrect = quizAnswers[i]===q.correctIndex;
+    if(isCorrect) score++;
+    q.options.forEach((opt,j)=>{
+      const optEl = document.getElementById(`quiz-${i}-opt-${j}`);
+      optEl.querySelector('input').disabled = true;
+      if(j===q.correctIndex) optEl.classList.add('correct-answer');
+      else if(j===quizAnswers[i] && !isCorrect) optEl.classList.add('wrong-answer');
+    });
+    const fb = document.getElementById(`quiz-feedback-${i}`);
+    fb.classList.add('show', isCorrect?'correct':'incorrect');
+    fb.innerHTML = (isCorrect? '✓ Correct. ':'✗ Not quite — correct answer highlighted above. ') + q.explanation;
+  });
+  const pct = Math.round((score/quizQuestions.length)*100);
+  let msg, boxClass;
+  if(pct>=90){ msg="Excellent mastery — you clearly know this material cold."; boxClass="box-example"; }
+  else if(pct>=70){ msg="Good understanding, but review the missed items above."; boxClass="box-answer"; }
+  else if(pct>=50){ msg="Basic understanding — worth another pass through Core Understanding before your exam."; boxClass="box-answer"; }
+  else { msg="Time to review the core concepts — revisit Key Points and try again."; boxClass="box-warning"; }
+  document.getElementById('quizResult').innerHTML = `
+    <div class="quiz-score-box ${boxClass}">
+      <h4>${score} / ${quizQuestions.length}</h4>
+      <div class="pct">${pct}%</div>
+      <p style="margin-bottom:0;">${msg}</p>
+    </div>`;
+  document.getElementById('quizCheckBtn').style.display='none';
+  document.getElementById('quizRetryBtn').style.display='inline-flex';
+}
+function retryQuiz(){
+  quizAnswers = new Array(quizQuestions.length).fill(null);
+  document.getElementById('quizResult').innerHTML='';
+  document.getElementById('quizCheckBtn').style.display='inline-flex';
+  document.getElementById('quizRetryBtn').style.display='none';
+  initQuiz();
+}
+
+/* ==========================================================================
+   CRITICAL THINKING
+   ========================================================================== */
+function initCritical(){
+  const container = document.getElementById('criticalContainer');
+  container.innerHTML = criticalThinkingQuestions.map((q,i)=>`
+    <div class="ct-item">
+      <div class="ct-q">${i+1}. ${q.question}</div>
+      <button class="btn btn-outline btn-sm" onclick="toggleDiscussion(${i}, this)">Show Discussion Points</button>
+      <div class="box box-concept" id="ct-discussion-${i}" style="display:none;">
+        <div class="box-title">💭 Discussion Points</div>
+        <p style="margin-bottom:0;">${q.discussion}</p>
+      </div>
+    </div>
+  `).join('');
+}
+function toggleDiscussion(i, btn){
+  const el = document.getElementById('ct-discussion-'+i);
+  const showing = el.style.display !== 'none';
+  el.style.display = showing ? 'none' : 'block';
+  btn.textContent = showing ? 'Show Discussion Points' : 'Hide Discussion Points';
+}
+
+/* ==========================================================================
+   FLASHCARDS
+   ========================================================================== */
+let fcOrder = flashcardsData.map((_,i)=>i);
+let fcIndex = 0;
+let fcFlipped = false;
+function renderCard(){
+  const card = flashcardsData[fcOrder[fcIndex]];
+  document.getElementById('fcFrontText').textContent = card.front;
+  document.getElementById('fcBackText').textContent = card.back;
+  document.getElementById('fcCounter').textContent = `Card ${fcIndex+1} of ${flashcardsData.length}`;
+  fcFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+function flipCard(){
+  fcFlipped = !fcFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', fcFlipped);
+}
+function nextCard(){ fcIndex = (fcIndex+1) % flashcardsData.length; renderCard(); }
+function prevCard(){ fcIndex = (fcIndex-1+flashcardsData.length) % flashcardsData.length; renderCard(); }
+function shuffleCards(){
+  for(let i=fcOrder.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [fcOrder[i],fcOrder[j]] = [fcOrder[j],fcOrder[i]];
+  }
+  fcIndex = 0;
+  renderCard();
+}
+function cardKeydown(e){
+  if(e.key===' '||e.key==='Enter'){ e.preventDefault(); flipCard(); }
+  else if(e.key==='ArrowRight'){ nextCard(); }
+  else if(e.key==='ArrowLeft'){ prevCard(); }
+}
+
+/* ==========================================================================
+   TEACH ME
+   ========================================================================== */
+let teachIndex = 0;
+let teachScore = 0;
+let teachAnswered = false;
+function renderTeach(){
+  if(teachIndex >= teachMeQuestions.length){
+    document.getElementById('teachQuestionArea').style.display='none';
+    document.getElementById('teachComplete').style.display='block';
+    const pct = Math.round((teachScore/teachMeQuestions.length)*100);
+    document.getElementById('teachFinalMessage').textContent =
+      `You worked through all ${teachMeQuestions.length} questions and nailed ${teachScore} of them on the first try (${pct}%). ` +
+      (pct>=70 ? "Strong grasp of the material — nice work." : "Worth another pass through Core Understanding, then come back and try again.");
+    return;
+  }
+  document.getElementById('teachQuestionArea').style.display='block';
+  document.getElementById('teachComplete').style.display='none';
+  const q = teachMeQuestions[teachIndex];
+  document.getElementById('teachStageLabel').textContent = q.stage;
+  document.getElementById('teachQuestionText').textContent = q.question;
+  document.getElementById('teachAnswerInput').value = '';
+  document.getElementById('teachAnswerInput').disabled = false;
+  const fb = document.getElementById('teachFeedback');
+  fb.className = 'teach-feedback';
+  fb.innerHTML = '';
+  document.getElementById('teachSubmitBtn').style.display='inline-flex';
+  document.getElementById('teachNextBtn').style.display='none';
+  document.getElementById('teachProgressLabel').textContent = `Question ${teachIndex+1} of ${teachMeQuestions.length}`;
+  document.getElementById('teachProgressFill').style.width = `${(teachIndex/teachMeQuestions.length)*100}%`;
+  document.getElementById('teachScoreLabel').textContent = `${teachScore} correct`;
+  teachAnswered = false;
+  document.getElementById('teachAnswerInput').focus({preventScroll:true});
+}
+function submitTeachAnswer(){
+  if(teachAnswered) return;
+  const q = teachMeQuestions[teachIndex];
+  const val = document.getElementById('teachAnswerInput').value.toLowerCase();
+  let hits = 0;
+  q.keywords.forEach(group=>{ if(group.some(word=>val.includes(word))) hits++; });
+  const isGood = hits >= q.minMatch;
+  const fb = document.getElementById('teachFeedback');
+  fb.classList.add('show');
+  if(isGood){
+    teachScore++;
+    fb.classList.add('correct');
+    fb.innerHTML = `<strong>Nice — that's right.</strong> ${q.explanation}`;
+  } else {
+    fb.classList.add('partial');
+    fb.innerHTML = `<strong>Not quite there yet.</strong> ${q.hint}<br><br><strong>Here's the reasoning:</strong> ${q.explanation}`;
+  }
+  document.getElementById('teachAnswerInput').disabled = true;
+  document.getElementById('teachSubmitBtn').style.display = 'none';
+  document.getElementById('teachNextBtn').style.display = 'inline-flex';
+  document.getElementById('teachScoreLabel').textContent = `${teachScore} correct`;
+  teachAnswered = true;
+}
+function nextTeachQuestion(){ teachIndex++; renderTeach(); }
+function restartTeachMe(){ teachIndex=0; teachScore=0; teachAnswered=false; renderTeach(); }
+
+/* ==========================================================================
+   INIT
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', function(){
+  if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+    toggleTheme();
+  }
+  initGlossary();
+  initCriticisms();
+  initPractice();
+  initQuiz();
+  initCritical();
+  renderCard();
+  renderTeach();
+  initNavHighlight();
+});
+</script>
+</body>
+</html>
